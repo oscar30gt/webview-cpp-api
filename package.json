@@ -1,6 +1,10 @@
 {
 	"name": "webview-cpp",
-	"version": "1.0.0",
+	"version": "1.0.1",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/oscar30gt/webview-cpp-api.git"
+	},
 	"description": "Basic frontend API for applications built over webview-cpp",
 	"keywords": [],
 	"author": "Óscar G",

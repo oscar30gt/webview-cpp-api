@@ -2,6 +2,10 @@
 
 Last updated: Aug 09, 2026
 
+# 1.0.1
+
+- Added repository information to `package.json` file.
+
 # 1.0.0 - _Initial Release_
 
 - Added event dispatching and listening system (`dispatch`, `listen`)

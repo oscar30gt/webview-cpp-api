@@ -8,21 +8,21 @@ Install the package via npm, pnpm, or yarn:
 
 ```bash
 #npm
-npm install webview-cpp-api
+npm install webview-cpp
 
 #pnpm
-pnpm add webview-cpp-api
+pnpm add webview-cpp
 
 #yarn
-yarn add webview-cpp-api
+yarn add webview-cpp
 ```
 
 ## Usage
 
-The library exposes a single namespace, `api`, which contains all the available utilities you can import into your project.
+The library exposes a single namespace which contains all the available utilities you can import into your project.
 
 ```typescript
-import * as Webview from "webview-cpp/api";
+import * as Webview from "webview-cpp";
 ```
 
 ## API
@@ -54,7 +54,7 @@ window.bind("timesTwo", timesTwo);
 #### Call the bound function from the frontend:
 
 ```typescript
-import { invoke } from "webview-cpp/api";
+import { invoke } from "webview-cpp";
 
 invoke<number>("timesTwo", 5).then((result) => {
     console.log(result); // Output: 10
@@ -68,7 +68,7 @@ The frontend API also provides a way to set and query the window state.
 #### Setters:
 
 ```typescript
-import * as Webview from "webview-cpp/api";
+import * as Webview from "webview-cpp";
 
 Webview.setWindowTitle("My App");
 Webview.minimizeWindow();
@@ -89,7 +89,7 @@ Webview.moveWindowBy(50, 50);
 #### Getters:
 
 ```typescript
-import * as Webview from "webview-cpp/api";
+import * as Webview from "webview-cpp";
 
 const { width, height } = await Webview.getWindowSize();
 const { x, y } = await Webview.getWindowPosition();

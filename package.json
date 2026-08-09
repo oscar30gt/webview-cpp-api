@@ -1,6 +1,6 @@
 {
 	"name": "webview-cpp",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/oscar30gt/webview-cpp-api.git"
@@ -18,10 +18,10 @@
 		".": {
 			"types": {
 				"import": "./index.d.mts",
-				"require": "./index.d.ts"
+				"default": "./index.d.ts"
 			},
 			"import": "./index.mjs",
-			"require": "./index.js"
+			"default": "./index.js"
 		}
 	},
 	"devDependencies": {

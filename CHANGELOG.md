@@ -2,6 +2,12 @@
 
 Last updated: Aug 09, 2026
 
+# 1.0.3
+
+- Fixed installation command on README.md.
+- Updated README.md to reflect the new import path on 1.0.2.
+- Fixed default exports on package.json
+
 # 1.0.2
 
 - Import path flattened from `/api` to `./`. (`import "webview-cpp"`)

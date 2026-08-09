@@ -2,6 +2,10 @@
 
 Last updated: Aug 09, 2026
 
+# 1.0.4
+
+- Updated package.json to include `dist` on the exports path instead of pointing to the root of the package.
+
 # 1.0.3
 
 - Fixed installation command on README.md.

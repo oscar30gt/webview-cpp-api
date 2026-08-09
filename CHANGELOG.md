@@ -1,0 +1,11 @@
+# Changelog
+
+Last updated: Aug 09, 2026
+
+# 1.0.0 - _Initial Release_
+
+- Added event dispatching and listening system (`dispatch`, `listen`)
+- Added function binding system to expose C++ functions to the frontend (`invoke`)
+- Added window management functions to control the webview window (`setWindowTitle`, `minimizeWindow`, `maximizeWindow`, `restoreWindow`, `closeWindow`, `hideWindow`, `showWindow`, `setWindowResizable`, `setWindowAlwaysOnTop`, `setWindowSize`, `setWindowMinSize`, `setWindowMaxSize`, `moveWindowTo`, `moveWindowBy`, `getWindowSize`, `getWindowPosition`, `isWindowResizable`, `isWindowAlwaysOnTop`, `isWindowMaximized`, `isWindowMinimized`, `isWindowRestored`, `isWindowHidden`).
+
+---

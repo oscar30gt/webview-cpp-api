@@ -1,0 +1,28 @@
+{
+	"name": "webview-cpp",
+	"version": "1.0.0",
+	"description": "Basic frontend API for applications built over webview-cpp",
+	"keywords": [],
+	"author": "Óscar G",
+	"scripts": {
+		"build": "tsup"
+	},
+	"main": "./index.js",
+	"module": "./index.mjs",
+	"types": "./index.d.ts",
+	"exports": {
+		"./api": {
+			"types": {
+				"import": "./index.d.mts",
+				"require": "./index.d.ts"
+			},
+			"import": "./index.mjs",
+			"require": "./index.js"
+		}
+	},
+	"devDependencies": {
+		"tsup": "^8.5.1",
+		"typescript": "^5.9.3"
+	},
+	"license": "MIT"
+}

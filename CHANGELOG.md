@@ -2,6 +2,10 @@
 
 Last updated: Aug 09, 2026
 
+# 1.0.2
+
+- Import path flattened from `/api` to `./`. (`import "webview-cpp"`)
+
 # 1.0.1
 
 - Added repository information to `package.json` file.

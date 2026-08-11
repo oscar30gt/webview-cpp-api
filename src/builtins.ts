@@ -23,53 +23,55 @@ import {
     IS_HIDDEN_BINDING_NAME
 } from "./types";
 
+import { internalInvoke } from "./bindings";
+
 /**
  * Sets the title of the window this webview is running in.
  */
 export async function setWindowTitle(title: string): Promise<void> {
-    await window[SET_TITLE_BINDING_NAME](title);
+    await internalInvoke(SET_TITLE_BINDING_NAME, title);
 }
 
 /**
  * Minimizes the window this webview is running in.
  */
 export async function minimizeWindow(): Promise<void> {
-    await window[MINIMIZE_BINDING_NAME]();
+    await internalInvoke(MINIMIZE_BINDING_NAME);
 }
 
 /**
  * Maximizes the window this webview is running in.
  */
 export async function maximizeWindow(): Promise<void> {
-    await window[MAXIMIZE_BINDING_NAME]();
+    await internalInvoke(MAXIMIZE_BINDING_NAME);
 }
 
 /**
  * Restores (not maximized nor minimized) the window this webview is running in.
  */
 export async function restoreWindow(): Promise<void> {
-    await window[RESTORE_BINDING_NAME]();
+    await internalInvoke(RESTORE_BINDING_NAME);
 }
 
 /**
  * Closes the window this webview is running in.
  */
 export async function closeWindow(): Promise<void> {
-    await window[CLOSE_BINDING_NAME]();
+    await internalInvoke(CLOSE_BINDING_NAME);
 }
 
 /**
  * Shows the window this webview is running in.
  */
 export async function showWindow(): Promise<void> {
-    await window[SHOW_BINDING_NAME]();
+    await internalInvoke(SHOW_BINDING_NAME);
 }
 
 /**
  * Hides the window this webview is running in.
  */
 export async function hideWindow(): Promise<void> {
-    await window[HIDE_BINDING_NAME]();
+    await internalInvoke(HIDE_BINDING_NAME);
 }
 
 /**
@@ -77,7 +79,7 @@ export async function hideWindow(): Promise<void> {
  * @param resizable Whether the window should be resizable or not.
  */
 export async function setWindowResizable(resizable: boolean): Promise<void> {
-    await window[SET_RESIZABLE_BINDING_NAME](resizable);
+    await internalInvoke(SET_RESIZABLE_BINDING_NAME, resizable);
 }
 
 /**
@@ -85,7 +87,7 @@ export async function setWindowResizable(resizable: boolean): Promise<void> {
  * @param alwaysOnTop Whether the window should be always on top or not.
  */
 export async function setWindowAlwaysOnTop(alwaysOnTop: boolean): Promise<void> {
-    await window[SET_ALWAYS_ON_TOP_BINDING_NAME](alwaysOnTop);
+    await internalInvoke(SET_ALWAYS_ON_TOP_BINDING_NAME, alwaysOnTop);
 }
 
 /**
@@ -94,7 +96,7 @@ export async function setWindowAlwaysOnTop(alwaysOnTop: boolean): Promise<void> 
  * @param height The height of the window.
  */
 export async function setWindowSize(width: number, height: number): Promise<void> {
-    await window[SET_SIZE_BINDING_NAME](width, height);
+    await internalInvoke(SET_SIZE_BINDING_NAME, width, height);
 }
 
 /**
@@ -103,7 +105,7 @@ export async function setWindowSize(width: number, height: number): Promise<void
  * @param height The minimum height of the window.
  */
 export async function setWindowMinSize(width: number, height: number): Promise<void> {
-    await window[SET_MIN_SIZE_BINDING_NAME](width, height);
+    await internalInvoke(SET_MIN_SIZE_BINDING_NAME, width, height);
 }
 
 /**
@@ -112,7 +114,7 @@ export async function setWindowMinSize(width: number, height: number): Promise<v
  * @param height The maximum height of the window.
  */
 export async function setWindowMaxSize(width: number, height: number): Promise<void> {
-    await window[SET_MAX_SIZE_BINDING_NAME](width, height);
+    await internalInvoke(SET_MAX_SIZE_BINDING_NAME, width, height);
 }
 
 /**
@@ -121,7 +123,7 @@ export async function setWindowMaxSize(width: number, height: number): Promise<v
  * @param y The y coordinate to move the window to.
  */
 export async function moveWindowTo(x: number, y: number): Promise<void> {
-    await window[MOVE_TO_BINDING_NAME](x, y);
+    await internalInvoke(MOVE_TO_BINDING_NAME, x, y);
 }
 
 /**
@@ -130,7 +132,7 @@ export async function moveWindowTo(x: number, y: number): Promise<void> {
  * @param y The amount to move the window in the y direction.
  */
 export async function moveWindowBy(x: number, y: number): Promise<void> {
-    await window[MOVE_BY_BINDING_NAME](x, y);
+    await internalInvoke(MOVE_BY_BINDING_NAME, x, y);
 }
 
 /**
@@ -138,7 +140,7 @@ export async function moveWindowBy(x: number, y: number): Promise<void> {
  * @returns Dimensions of the window.
  */
 export async function getWindowSize(): Promise<{ width: number; height: number }> {
-    return await window[GET_SIZE_BINDING_NAME]();
+    return await internalInvoke(GET_SIZE_BINDING_NAME);
 }
 
 /**
@@ -146,7 +148,7 @@ export async function getWindowSize(): Promise<{ width: number; height: number }
  * @returns Position of the window from the top left corner of the screen.
  */
 export async function getWindowPosition(): Promise<{ x: number; y: number }> {
-    return await window[GET_POSITION_BINDING_NAME]();
+    return await internalInvoke(GET_POSITION_BINDING_NAME);
 }
 
 /**
@@ -154,7 +156,7 @@ export async function getWindowPosition(): Promise<{ x: number; y: number }> {
  * @returns Whether the window is resizable or not.
  */
 export async function isWindowResizable(): Promise<boolean> {
-    return await window[IS_RESIZABLE_BINDING_NAME]();
+    return await internalInvoke(IS_RESIZABLE_BINDING_NAME);
 }
 
 /**
@@ -162,7 +164,7 @@ export async function isWindowResizable(): Promise<boolean> {
  * @returns Whether the window is always on top or not.
  */
 export async function isWindowAlwaysOnTop(): Promise<boolean> {
-    return await window[IS_ALWAYS_ON_TOP_BINDING_NAME]();
+    return await internalInvoke(IS_ALWAYS_ON_TOP_BINDING_NAME);
 }
 
 /**
@@ -170,7 +172,7 @@ export async function isWindowAlwaysOnTop(): Promise<boolean> {
  * @returns Whether the window is maximized or not.
  */
 export async function isWindowMaximized(): Promise<boolean> {
-    return await window[IS_MAXIMIZED_BINDING_NAME]();
+    return await internalInvoke(IS_MAXIMIZED_BINDING_NAME);
 }
 
 /**
@@ -178,7 +180,7 @@ export async function isWindowMaximized(): Promise<boolean> {
  * @returns Whether the window is minimized or not.
  */
 export async function isWindowMinimized(): Promise<boolean> {
-    return await window[IS_MINIMIZED_BINDING_NAME]();
+    return await internalInvoke(IS_MINIMIZED_BINDING_NAME);
 }
 
 /**
@@ -186,7 +188,7 @@ export async function isWindowMinimized(): Promise<boolean> {
  * @returns Whether the window is restored or not.
  */
 export async function isWindowRestored(): Promise<boolean> {
-    return await window[IS_RESTORED_BINDING_NAME]();
+    return await internalInvoke(IS_RESTORED_BINDING_NAME);
 }
 
 /**
@@ -194,5 +196,5 @@ export async function isWindowRestored(): Promise<boolean> {
  * @returns Whether the window is hidden or not.
  */
 export async function isWindowHidden(): Promise<boolean> {
-    return await window[IS_HIDDEN_BINDING_NAME]();
+    return await internalInvoke(IS_HIDDEN_BINDING_NAME);
 }

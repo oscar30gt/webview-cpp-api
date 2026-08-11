@@ -2,6 +2,10 @@
 
 Last updated: Aug 09, 2026
 
+# 1.1.0
+
+- Updated overall implementation to match the new C++ API
+
 # 1.0.4
 
 - Updated package.json to include `dist` on the exports path instead of pointing to the root of the package.

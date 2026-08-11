@@ -1,4 +1,4 @@
-export { dispatch, listen } from "./events";
+export { listen } from "./events";
 export { invoke } from "./bindings";
 export {
     setWindowTitle,

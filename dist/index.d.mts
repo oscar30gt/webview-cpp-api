@@ -1,18 +1,11 @@
 /**
- * Dispatches an event that can be listened to in both the web and native contexts.
- *
- * @param eventName Name of the event to dispatch.
- * @param args Arguments to pass to the event listeners.
- */
-declare function dispatch(eventName: string, ...args: unknown[]): void;
-/**
  * Registers a listener for a specific event.
  *
  * @param eventName Name of the event to listen for.
  * @param callback Function to call when the event is received.
  * @returns A function to unsubscribe the listener.
  */
-declare function listen(eventName: "engine:customEvent" | string, callback: (...args: unknown[]) => void): () => void;
+declare function listen<T>(eventName: string, callback: (detail: T) => void): () => void;
 
 /**
  * Asynchronously invokes a native binding function and returns its result.
@@ -138,4 +131,4 @@ declare function isWindowRestored(): Promise<boolean>;
  */
 declare function isWindowHidden(): Promise<boolean>;
 
-export { closeWindow, dispatch, getWindowPosition, getWindowSize, hideWindow, invoke, isWindowAlwaysOnTop, isWindowHidden, isWindowMaximized, isWindowMinimized, isWindowResizable, isWindowRestored, listen, maximizeWindow, minimizeWindow, moveWindowBy, moveWindowTo, restoreWindow, setWindowAlwaysOnTop, setWindowMaxSize, setWindowMinSize, setWindowResizable, setWindowSize, setWindowTitle, showWindow };
+export { closeWindow, getWindowPosition, getWindowSize, hideWindow, invoke, isWindowAlwaysOnTop, isWindowHidden, isWindowMaximized, isWindowMinimized, isWindowResizable, isWindowRestored, listen, maximizeWindow, minimizeWindow, moveWindowBy, moveWindowTo, restoreWindow, setWindowAlwaysOnTop, setWindowMaxSize, setWindowMinSize, setWindowResizable, setWindowSize, setWindowTitle, showWindow };

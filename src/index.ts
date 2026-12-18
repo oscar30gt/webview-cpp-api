@@ -10,5 +10,8 @@ export {
     getWindowSize, getWindowPosition,
     isWindowResizable, isWindowAlwaysOnTop,
     isWindowMaximized, isWindowMinimized,
-    isWindowRestored, isWindowHidden
+    isWindowRestored, isWindowHidden,
+    focusWindow, centerWindow,
+    setWindowFullscreen, isWindowFullscreen
 } from "./builtins";
+export type { BindingResult } from "./types";

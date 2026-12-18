@@ -1,6 +1,13 @@
 # Changelog
 
-Last updated: Aug 09, 2026
+Last updated: Dec 18, 2026
+
+# 1.2.0
+
+- `invoke()` rejects when the native binding throws, or when the binding does not exist (it used to stay pending).
+- Added `focusWindow`, `centerWindow`, `setWindowFullscreen` and `isWindowFullscreen`.
+- Exported the `BindingResult` type.
+- Requires webview-cpp with async bindings (`bind()` resolving with the plain value).
 
 # 1.1.0
 

@@ -21,6 +21,10 @@ export const IS_MAXIMIZED_BINDING_NAME = "webview:isMaximized";
 export const IS_MINIMIZED_BINDING_NAME = "webview:isMinimized";
 export const IS_RESTORED_BINDING_NAME = "webview:isRestored";
 export const IS_HIDDEN_BINDING_NAME = "webview:isHidden";
+export const FOCUS_BINDING_NAME = "webview:focus";
+export const CENTER_BINDING_NAME = "webview:center";
+export const SET_FULLSCREEN_BINDING_NAME = "webview:setFullscreen";
+export const IS_FULLSCREEN_BINDING_NAME = "webview:isFullscreen";
 
 // Declarations for functions injected into the window object by `webview::webview::bind()`;
 declare global {
@@ -56,6 +60,10 @@ declare global {
             [IS_MINIMIZED_BINDING_NAME]: () => Promise<boolean>;
             [IS_RESTORED_BINDING_NAME]: () => Promise<boolean>;
             [IS_HIDDEN_BINDING_NAME]: () => Promise<boolean>;
+            [FOCUS_BINDING_NAME]: () => Promise<void>;
+            [CENTER_BINDING_NAME]: () => Promise<void>;
+            [SET_FULLSCREEN_BINDING_NAME]: (fullscreen: boolean) => Promise<void>;
+            [IS_FULLSCREEN_BINDING_NAME]: () => Promise<boolean>;
 
         };
     }

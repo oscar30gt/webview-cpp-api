@@ -20,7 +20,11 @@ import {
     IS_MAXIMIZED_BINDING_NAME,
     IS_MINIMIZED_BINDING_NAME,
     IS_RESTORED_BINDING_NAME,
-    IS_HIDDEN_BINDING_NAME
+    IS_HIDDEN_BINDING_NAME,
+    FOCUS_BINDING_NAME,
+    CENTER_BINDING_NAME,
+    SET_FULLSCREEN_BINDING_NAME,
+    IS_FULLSCREEN_BINDING_NAME
 } from "./types";
 
 import { internalInvoke } from "./bindings";
@@ -197,4 +201,33 @@ export async function isWindowRestored(): Promise<boolean> {
  */
 export async function isWindowHidden(): Promise<boolean> {
     return await internalInvoke(IS_HIDDEN_BINDING_NAME);
+}
+/**
+ * Brings the window this webview is running in to the front and focuses it.
+ */
+export async function focusWindow(): Promise<void> {
+    await internalInvoke(FOCUS_BINDING_NAME);
+}
+
+/**
+ * Centers the window this webview is running in on its screen.
+ */
+export async function centerWindow(): Promise<void> {
+    await internalInvoke(CENTER_BINDING_NAME);
+}
+
+/**
+ * Enters or exits fullscreen in the window this webview is running in.
+ * @param fullscreen Whether the window should be in fullscreen.
+ */
+export async function setWindowFullscreen(fullscreen: boolean): Promise<void> {
+    await internalInvoke(SET_FULLSCREEN_BINDING_NAME, fullscreen);
+}
+
+/**
+ * Checks if the window this webview is running in is in fullscreen.
+ * @returns Whether the window is in fullscreen.
+ */
+export async function isWindowFullscreen(): Promise<boolean> {
+    return await internalInvoke(IS_FULLSCREEN_BINDING_NAME);
 }

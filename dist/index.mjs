@@ -14,27 +14,23 @@ function listen(eventName, callback) {
 }
 
 // src/bindings.ts
-var resolvers = /* @__PURE__ */ new Map();
+var pending = /* @__PURE__ */ new Map();
 var seq = 0;
 listen("bindingResult", (detail) => {
-  const { ack, status } = detail;
-  if (status === "error") {
-    throw new Error(detail.error);
-  }
-  const resolver = resolvers.get(ack);
-  if (!resolver) return;
-  const { result } = detail;
-  resolver(result);
-  resolvers.delete(ack);
+  const call = pending.get(detail.ack);
+  if (!call) return;
+  pending.delete(detail.ack);
+  if (detail.status === "error") call.reject(new Error(detail.error));
+  else call.resolve(detail.result);
 });
 function internalInvoke(bindingName, ...args) {
-  const fn = window.webview[`${bindingName}`];
+  const fn = window.webview?.[`${bindingName}`];
   if (!fn || typeof fn !== "function") {
-    throw new Error(`Binding not found: ${bindingName}`);
+    return Promise.reject(new Error(`Binding not found: ${bindingName}`));
   }
   const currentSeq = seq++;
-  return new Promise((resolve) => {
-    resolvers.set(currentSeq, resolve);
+  return new Promise((resolve, reject) => {
+    pending.set(currentSeq, { resolve, reject });
     fn(...args, currentSeq);
   });
 }
@@ -65,6 +61,10 @@ var IS_MAXIMIZED_BINDING_NAME = "webview:isMaximized";
 var IS_MINIMIZED_BINDING_NAME = "webview:isMinimized";
 var IS_RESTORED_BINDING_NAME = "webview:isRestored";
 var IS_HIDDEN_BINDING_NAME = "webview:isHidden";
+var FOCUS_BINDING_NAME = "webview:focus";
+var CENTER_BINDING_NAME = "webview:center";
+var SET_FULLSCREEN_BINDING_NAME = "webview:setFullscreen";
+var IS_FULLSCREEN_BINDING_NAME = "webview:isFullscreen";
 
 // src/builtins.ts
 async function setWindowTitle(title) {
@@ -133,13 +133,28 @@ async function isWindowRestored() {
 async function isWindowHidden() {
   return await internalInvoke(IS_HIDDEN_BINDING_NAME);
 }
+async function focusWindow() {
+  await internalInvoke(FOCUS_BINDING_NAME);
+}
+async function centerWindow() {
+  await internalInvoke(CENTER_BINDING_NAME);
+}
+async function setWindowFullscreen(fullscreen) {
+  await internalInvoke(SET_FULLSCREEN_BINDING_NAME, fullscreen);
+}
+async function isWindowFullscreen() {
+  return await internalInvoke(IS_FULLSCREEN_BINDING_NAME);
+}
 export {
+  centerWindow,
   closeWindow,
+  focusWindow,
   getWindowPosition,
   getWindowSize,
   hideWindow,
   invoke,
   isWindowAlwaysOnTop,
+  isWindowFullscreen,
   isWindowHidden,
   isWindowMaximized,
   isWindowMinimized,
@@ -152,6 +167,7 @@ export {
   moveWindowTo,
   restoreWindow,
   setWindowAlwaysOnTop,
+  setWindowFullscreen,
   setWindowMaxSize,
   setWindowMinSize,
   setWindowResizable,
